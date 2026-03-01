@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-workflow"
+version = "0.4.0"
+description = "Agentic Workflow — Full Stack with Evaluation, API & UI"
+requires-python = ">=3.11"
+dependencies = [
+    "tavily-python>=0.5.0",
+    "PyMuPDF>=1.24.0",
+    "pandas>=2.1.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "jsonschema>=4.20.0",
+    "pydantic-settings>=2.1.0",
+    "httpx>=0.27.0",
+    "aiosmtplib>=3.0.0",
+    "structlog>=24.1.0",
+    "langgraph>=0.2.0",
+    "anthropic>=0.39.0",
+    "openai>=1.50.0",
+    "redis[asyncio]>=5.0.0",
+    "ulid-py>=1.1.0",
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+    "sse-starlette>=2.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "respx>=0.21.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "pandas-stubs>=2.1.0",
+    "fakeredis[aioredis]>=2.21",
+]
+api = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+    "sse-starlette>=2.1.0",
+]
+streamlit = [
+    "streamlit>=1.35.0",
+    "httpx-sse>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
